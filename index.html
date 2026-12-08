@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="de" id="vpfHtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VP Finance Bewerbung | AIESEC in Bremen</title>
+
+    <!-- Google Fonts: Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="top-nav">
+        <div class="nav-content">
+            <img src="https://cdn.prod.website-files.com/5a8adc83d9716c0001a5f557/5c5df92d66006f955be4e8b5_AIESEC%20Blue%20Logo%202019.png" alt="AIESEC" class="logo">
+            <button id="lang-toggle" class="lang-btn" data-i18n="lang_btn">EN</button>
+        </div>
+    </header>
+
+    <!-- Step indicator: horizontal bar on mobile, journey spine on desktop -->
+    <nav class="steps" id="steps" aria-label="Steps">
+        <button type="button" class="step" data-stage-jump="0">
+            <span class="step-num">1</span>
+            <span class="step-title" data-i18n="stage_1_title">Die Position</span>
+        </button>
+        <button type="button" class="step" data-stage-jump="1">
+            <span class="step-num">2</span>
+            <span class="step-title" data-i18n="stage_2_title">Deine Bewerbung</span>
+        </button>
+        <button type="button" class="step" data-stage-jump="2">
+            <span class="step-num">3</span>
+            <span class="step-title" data-i18n="stage_3_title">Kennenlernen</span>
+        </button>
+    </nav>
+
+    <main class="stage-area">
+
+        <!-- ===================== STAGE 1: The position ===================== -->
+        <section class="stage active" data-stage="0">
+            <div class="stage-card">
+                <span class="eyebrow" data-i18n="about_eyebrow">Offene Position · AIESEC in Bremen</span>
+                <h1 data-i18n="about_title">Werde unser Vice President Finance</h1>
+                <p class="lead" data-i18n="about_lead">
+                    Bei AIESEC in Bremen bist du als VP Finance Teil des Executive Boards. Du hältst die Finanzen
+                    unseres Standorts zusammen, sorgst für Transparenz und gibst dem Vorstand die Zahlen, auf die er
+                    sich verlassen kann — in einem Team, das gemeinsam wächst.
+                </p>
+
+                <img src="https://cdn.prod.website-files.com/5a8adc83d9716c0001a5f557/5ef5ba41a56d80256211d812_Photo-2.jpg" alt="AIESEC Bremen" class="hero-image">
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3 data-i18n="about_role_title">Was du machst</h3>
+                        <ul class="tick-list">
+                            <li data-i18n="about_role_1">Buchhaltung der lokalen Geschäftsvorfälle führen</li>
+                            <li data-i18n="about_role_2">Budget planen, verfolgen und steuern</li>
+                            <li data-i18n="about_role_3">Cashflow & Ausgaben kontrollieren</li>
+                            <li data-i18n="about_role_4">Compliance & Dokumentation sicherstellen</li>
+                            <li data-i18n="about_role_5">Interne Audits koordinieren</li>
+                            <li data-i18n="about_role_6">Den Vorstand mit finanziellen Analysen beraten</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3 data-i18n="about_what_title">Was du mitbringst</h3>
+                        <ul class="tick-list">
+                            <li data-i18n="about_what_1">Zahlenaffinität & sorgfältige Arbeitsweise</li>
+                            <li data-i18n="about_what_2">Verantwortungsbewusstsein und Eigeninitiative</li>
+                            <li data-i18n="about_what_3">Bilingual: Deutsch & Englisch</li>
+                            <li data-i18n="about_what_4">Lust, Teil eines jungen Teams zu sein</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="chips">
+                    <span class="chip" data-i18n="fact_1_chip">Ehrenamt · 1 Jahr</span>
+                    <span class="chip" data-i18n="fact_2_chip">Executive Board</span>
+                    <span class="chip" data-i18n="fact_3_chip">Deutsch & Englisch</span>
+                    <span class="chip" data-i18n="fact_4_chip">Bremen</span>
+                </div>
+
+                <div class="stage-nav">
+                    <a class="btn btn-outline" href="https://docs.google.com/presentation/d/10Io4EKt4UG31T6i67mImttmZL6-ob8F_15LM02bERU0/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+                        <span data-i18n="about_booklet">Info-Booklet zur Rolle</span>
+                    </a>
+                    <button type="button" class="btn btn-primary" data-stage-next>
+                        <span data-i18n="btn_continue">Weiter zur Bewerbung</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== STAGE 2: Application ===================== -->
+        <section class="stage" data-stage="1">
+            <div class="stage-card">
+                <h2 class="stage-title" data-i18n="form_title">Deine Bewerbung</h2>
+                <p class="stage-sub" data-i18n="form_subtitle">Fülle die Felder aus — das dauert nur wenige Minuten.</p>
+
+                <!-- sub-stepper -->
+                <div class="substeps" id="substeps">
+                    <div class="substep-item" data-substep-jump="0">
+                        <span class="substep-num">1</span>
+                        <span class="substep-label" data-i18n="substep_1">Persönliche Infos</span>
+                    </div>
+                    <div class="substep-item" data-substep-jump="1">
+                        <span class="substep-num">2</span>
+                        <span class="substep-label" data-i18n="substep_2">Sprache & Motivation</span>
+                    </div>
+                    <div class="substep-item" data-substep-jump="2">
+                        <span class="substep-num">3</span>
+                        <span class="substep-label" data-i18n="substep_3">Abschluss</span>
+                    </div>
+                </div>
+
+                <form id="signup-form" novalidate>
+
+                    <!-- ===== Sub-step 1: Personal info ===== -->
+                    <div class="substep" data-substep="0">
+                        <label class="check-toggle">
+                            <input type="checkbox" id="is-member" name="is-member">
+                            <span class="check-box"></span>
+                            <span class="check-text">
+                                <span data-i18n="gate_label">Ich bin bereits AIESEC-Mitglied</span>
+                                <small class="help-text" data-i18n="gate_hint">Als Mitglied überspringen wir ein paar allgemeine Fragen für dich.</small>
+                            </span>
+                        </label>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName" data-i18n="f_firstName">Vorname</label>
+                                <input type="text" id="firstName" name="firstName" autocomplete="given-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="familyName" data-i18n="f_familyName">Nachname</label>
+                                <input type="text" id="familyName" name="familyName" autocomplete="family-name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" data-i18n="f_email">E-Mail-Adresse</label>
+                            <input type="email" id="email" name="email" autocomplete="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telephone" data-i18n="f_telephone">Telefonnummer</label>
+                            <input type="tel" id="telephone" name="telephone" inputmode="numeric" autocomplete="tel" placeholder="+49 …" required>
+                            <small class="help-text" data-i18n="f_telephone_help">Bitte mit Ländervorwahl, z. B. +49.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="f_lc">Lokalkomitee</label>
+                            <div class="readonly-field">AIESEC in Bremen</div>
+                        </div>
+                    </div>
+
+                    <!-- ===== Sub-step 2: Qualifications, motivation, CV, external ===== -->
+                    <div class="substep" data-substep="1">
+                        <h3 class="block-title" data-i18n="block_qualifications">Qualifikationen &amp; Zeit</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="german" data-i18n="f_german">Deutschkenntnisse</label>
+                                <select id="german" name="german" required>
+                                    <option value="" disabled selected data-i18n="opt_please_select">Bitte auswählen</option>
+                                    <option value="a2">A2</option>
+                                    <option value="b1">B1</option>
+                                    <option value="b2">B2</option>
+                                    <option value="c1">C1</option>
+                                    <option value="c2">C2</option>
+                                    <option value="native" data-i18n="ger_native">Muttersprache</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="english" data-i18n="f_english">Englischkenntnisse</label>
+                                <select id="english" name="english" required>
+                                    <option value="" disabled selected data-i18n="opt_please_select">Bitte auswählen</option>
+                                    <option value="a2">A2</option>
+                                    <option value="b1">B1</option>
+                                    <option value="b2">B2</option>
+                                    <option value="c1">C1</option>
+                                    <option value="c2">C2</option>
+                                    <option value="native" data-i18n="ger_native">Muttersprache</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="f_weeklyHours">Wie viel Zeit kannst du wöchentlich für AIESEC aufbringen?</label>
+                            <div class="pill-grid">
+                                <label class="pill pill-radio">
+                                    <input type="radio" name="weeklyHours" value="1-4" required>
+                                    <span class="pill-check">●</span>
+                                    <span data-i18n="wh_1_4">Etwa 1–4 Stunden</span>
+                                </label>
+                                <label class="pill pill-radio">
+                                    <input type="radio" name="weeklyHours" value="5-8" required>
+                                    <span class="pill-check">●</span>
+                                    <span data-i18n="wh_5_8">Etwa 5–8 Stunden</span>
+                                </label>
+                                <label class="pill pill-radio">
+                                    <input type="radio" name="weeklyHours" value="9-12" required>
+                                    <span class="pill-check">●</span>
+                                    <span data-i18n="wh_9_12">Etwa 9–12 Stunden</span>
+                                </label>
+                                <label class="pill pill-radio">
+                                    <input type="radio" name="weeklyHours" value="12+" required>
+                                    <span class="pill-check">●</span>
+                                    <span data-i18n="wh_12plus">Mehr als 12 Stunden</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <h3 class="block-title" data-i18n="block_motivation">Motivation &amp; Lebenslauf</h3>
+                        <div class="form-group">
+                            <label for="motivation_text" data-i18n="f_motivation_text">Warum interessierst du dich für diese Position?</label>
+                            <textarea id="motivation_text" name="motivation_text" rows="4" required
+                                data-i18n-placeholder="f_motivation_text_ph"
+                                placeholder="z. B. Ich bringe Begeisterung für Zahlen mit und möchte Verantwortung übernehmen …"></textarea>
+                            <small class="help-text" data-i18n="f_motivation_text_hint">2–4 Sätze reichen.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="f_cv">Lebenslauf (optional)</label>
+                            <div class="upload-zone" id="upload-zone">
+                                <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx">
+                                <div class="upload-inner" id="upload-inner">
+                                    <span class="upload-icon" aria-hidden="true">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                    </span>
+                                    <span class="upload-text" data-i18n="upload_hint">Datei auswählen oder hierher ziehen</span>
+                                    <small class="help-text" data-i18n="f_cv_help">PDF, DOC oder DOCX · max. 5 MB</small>
+                                </div>
+                                <div class="upload-file hidden" id="upload-file">
+                                    <span class="upload-file-name" id="upload-file-name"></span>
+                                    <button type="button" class="upload-clear" id="upload-clear" data-i18n="upload_remove">Entfernen</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- External-only questions -->
+                        <div id="external-fields" class="external-fields hidden">
+                            <h3 class="block-title" data-i18n="block_context">Rahmenbedingungen</h3>
+                            <div class="form-group">
+                                <label for="occupation" data-i18n="f_occupation">Was studierst du?</label>
+                                <small class="help-text" data-i18n="f_occupation_help">Falls du nicht (mehr) studierst, wähle die am besten passende Option.</small>
+                                <select id="occupation" name="occupation">
+                                    <option value="" disabled selected data-i18n="opt_please_select">Bitte auswählen</option>
+                                    <option value="business-economics" data-i18n="occ_business">Wirtschaftswissenschaften (BWL/VWL)</option>
+                                    <option value="computer-science" data-i18n="occ_cs">Informatik / IT</option>
+                                    <option value="engineering" data-i18n="occ_eng">Ingenieurwissenschaften</option>
+                                    <option value="natural-sciences" data-i18n="occ_natsci">Naturwissenschaften</option>
+                                    <option value="social-sciences" data-i18n="occ_socsci">Sozialwissenschaften</option>
+                                    <option value="law" data-i18n="occ_law">Rechtswissenschaften (Jura)</option>
+                                    <option value="medicine-health" data-i18n="occ_med">Medizin / Gesundheitswissenschaften</option>
+                                    <option value="humanities" data-i18n="occ_hum">Geisteswissenschaften</option>
+                                    <option value="education" data-i18n="occ_edu">Lehramt</option>
+                                    <option value="arts-design-media" data-i18n="occ_arts">Kunst, Design &amp; Medien</option>
+                                    <option value="apprenticeship" data-i18n="occ_appr">Ausbildung (Azubi)</option>
+                                    <option value="employed" data-i18n="occ_emp">Berufstätig</option>
+                                    <option value="other" data-i18n="occ_other">Sonstiges</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mktChannel" data-i18n="f_mktChannel">Wie bist du auf AIESEC aufmerksam geworden?</label>
+                                <select id="mktChannel" name="mktChannel">
+                                    <option value="" disabled selected data-i18n="opt_please_select">Bitte auswählen</option>
+                                    <option value="friend" data-i18n="mkt_friend">Freund/-in</option>
+                                    <option value="infobooth" data-i18n="mkt_infobooth">Infostand am Campus</option>
+                                    <option value="lecture" data-i18n="mkt_lecture">Präsentation in einer Vorlesung</option>
+                                    <option value="facebook" data-i18n="mkt_facebook">Facebook</option>
+                                    <option value="twitter" data-i18n="mkt_twitter">Twitter</option>
+                                    <option value="instagram" data-i18n="mkt_instagram">Instagram</option>
+                                    <option value="studo" data-i18n="mkt_studo">Studo App</option>
+                                    <option value="whatsapp" data-i18n="mkt_whatsapp">Whatsapp</option>
+                                    <option value="other-social" data-i18n="mkt_othersocial">Ein anderer Social Media Kanal</option>
+                                    <option value="search-engine" data-i18n="mkt_search">Suchmaschine (z.B. Google)</option>
+                                    <option value="event" data-i18n="mkt_event">Event</option>
+                                    <option value="email" data-i18n="mkt_email">Email</option>
+                                    <option value="media" data-i18n="mkt_media">Medien (Zeitung, Radio, Magazin, TV)</option>
+                                    <option value="blog" data-i18n="mkt_blog">Blog</option>
+                                    <option value="other" data-i18n="mkt_other">Anderes</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label data-i18n="f_motivation">Was ist deine Motivation, dich bei AIESEC zu engagieren?</label>
+                                <small class="help-text" data-i18n="f_motivation_help">Mehrfachauswahl möglich.</small>
+                                <div class="pill-grid">
+                                    <label class="pill">
+                                        <input type="checkbox" name="reason-exp" value="true">
+                                        <span class="pill-check">✓</span>
+                                        <span data-i18n="reason_exp">Persönliche &amp; berufliche Entwicklung</span>
+                                    </label>
+                                    <label class="pill">
+                                        <input type="checkbox" name="reason-network" value="true">
+                                        <span class="pill-check">✓</span>
+                                        <span data-i18n="reason_network">Internationales Netzwerk</span>
+                                    </label>
+                                    <label class="pill">
+                                        <input type="checkbox" name="reason-social" value="true">
+                                        <span class="pill-check">✓</span>
+                                        <span data-i18n="reason_social">Interkulturelle Verständigung</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label data-i18n="f_age1830">Bist du zwischen 18 und 30 Jahre alt?</label>
+                                <div class="pill-grid">
+                                    <label class="pill pill-radio">
+                                        <input type="radio" name="ageBetween1830" value="true">
+                                        <span class="pill-check">●</span>
+                                        <span data-i18n="yes">Ja</span>
+                                    </label>
+                                    <label class="pill pill-radio">
+                                        <input type="radio" name="ageBetween1830" value="false">
+                                        <span class="pill-check">●</span>
+                                        <span data-i18n="no">Nein</span>
+                                    </label>
+                                </div>
+                                <small class="age-block hidden" id="age-block" data-i18n="age_block_message">Leider können wir aktuell keine Mitglieder außerhalb dieser Altersgruppe aufnehmen.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label data-i18n="f_semesterAbroad">Planst du in naher Zukunft ein Auslandssemester oder etwas Ähnliches?</label>
+                                <div class="pill-grid">
+                                    <label class="pill pill-radio">
+                                        <input type="radio" name="semesterAbroadPlans" value="yes">
+                                        <span class="pill-check">●</span>
+                                        <span data-i18n="yes">Ja</span>
+                                    </label>
+                                    <label class="pill pill-radio">
+                                        <input type="radio" name="semesterAbroadPlans" value="no">
+                                        <span class="pill-check">●</span>
+                                        <span data-i18n="no">Nein</span>
+                                    </label>
+                                    <label class="pill pill-radio">
+                                        <input type="radio" name="semesterAbroadPlans" value="not_sure">
+                                        <span class="pill-check">●</span>
+                                        <span data-i18n="not_sure">Bin mir nicht sicher</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===== Sub-step 3: Consents ===== -->
+                    <div class="substep" data-substep="2">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="dataSecurity" name="dataSecurity" required>
+                            <label for="dataSecurity" data-i18n="consent_privacy">Ich stimme den <a href="https://www.aiesec.de/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzbestimmungen</a> von AIESEC zu.</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="contactAllowed" name="contactAllowed" required>
+                            <label for="contactAllowed" data-i18n="consent_contact">AIESEC darf mich zum Zwecke meiner Bewerbung telefonisch, via Messenger oder per Email kontaktieren.</label>
+                        </div>
+
+                        <input type="text" id="bot_website" name="bot_website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    </div>
+
+                    <p class="form-error hidden" id="form-error" data-i18n="err_required">Bitte fülle alle Pflichtfelder korrekt aus.</p>
+
+                </form>
+
+                <!-- Sub-step navigation (one consistent row) -->
+                <div class="stage-nav" id="form-nav">
+                    <button type="button" class="btn btn-ghost" data-substep-back>
+                        <span data-i18n="btn_back">Zurück</span>
+                    </button>
+                    <button type="button" class="btn btn-primary" data-substep-next>
+                        <span data-i18n="btn_next">Weiter</span>
+                    </button>
+                    <button type="button" class="btn btn-primary hidden" id="submit-btn">
+                        <span class="btn-text" data-i18n="btn_submit">Bewerbung abschicken</span>
+                        <span class="loader" style="display: none;"></span>
+                    </button>
+                </div>
+
+                <div id="success-message" class="hidden">
+                    <div class="success-icon">✓</div>
+                    <h3 data-i18n="success_title">Bewerbung erfolgreich!</h3>
+                    <p data-i18n="success_desc">Deine Bewerbung wurde sicher übermittelt. Der aktuelle VP Finance aus Bremen meldet sich in Kürze bei dir.</p>
+                    <button type="button" class="btn btn-primary" data-stage-next data-i18n="btn_success_next">Weiter — Termin buchen</button>
+                </div>
+
+                <div id="error-message" class="hidden error-box">
+                    <p data-i18n="error_desc">Es gab ein Problem bei der Übermittlung. Bitte versuche es später erneut.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== STAGE 3: Book a meeting ===================== -->
+        <section class="stage" data-stage="2">
+            <div class="stage-card meeting-stage">
+                <h2 data-i18n="meeting_title">Noch Fragen? Buche ein Kennenlerngespräch</h2>
+                <p class="stage-sub" data-i18n="meeting_desc">
+                    Du willst mehr über die Rolle erfahren? Melde dich bei unserem aktuellen VP Finance und buche
+                    direkt einen Termin — wir freuen uns auf dich.
+                </p>
+                <a class="btn btn-primary meeting-btn" href="https://calendar.app.google/rsvxaEK8ST9Rg9aK8" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="meeting_btn">Termin buchen</span>
+                </a>
+                <p class="contact-line">
+                    AIESEC in Bremen · Werderstraße 73, 28199 Bremen<br>
+                    <a href="mailto:bremen@aiesec.de">bremen@aiesec.de</a> ·
+                    <a href="https://instagram.com/lc.bremen" target="_blank" rel="noopener noreferrer" data-i18n="instagram_link">Instagram @lc.bremen</a>
+                </p>
+
+                <div class="stage-nav">
+                    <button type="button" class="btn btn-ghost" data-stage-back data-i18n="btn_back">Zurück</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
