@@ -6,7 +6,8 @@
 // ============================================================
 
 const WEBHOOK_URL = "https://automation.roundabout.click/webhook/vpfin-su";
-const TURNSTILE_TOKEN = ""; // placeholder — Turnstile TBD
+const TURNSTILE_SITEKEY = "0x4AAAAAAGmSDXhT-x3kGHH9";
+const TURNSTILE_ACTION = "signup";
 
 const TOTAL_STAGES = 3;
 
@@ -123,6 +124,7 @@ const translations = {
         consent_privacy: 'Ich stimme den <a href="https://www.aiesec.de/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzbestimmungen</a> von AIESEC zu.',
         consent_contact: "AIESEC darf mich zum Zwecke meiner Bewerbung telefonisch, via Messenger oder per Email kontaktieren.",
         err_required: "Bitte fülle alle Pflichtfelder korrekt aus.",
+        turnstile_error: "Bitte bestätige zuerst, dass du kein Roboter bist.",
         success_title: "Bewerbung erfolgreich!",
         success_desc: "Deine Bewerbung wurde sicher übermittelt. Der aktuelle VP Finance aus Bremen meldet sich in Kürze bei dir.",
         error_desc: "Es gab ein Problem bei der Übermittlung. Bitte versuche es später erneut.",
@@ -240,6 +242,7 @@ const translations = {
         consent_privacy: 'I agree to the <a href="https://www.aiesec.de/datenschutz" target="_blank" rel="noopener noreferrer">privacy policy</a> of AIESEC.',
         consent_contact: "AIESEC may contact me by phone, messenger, or email regarding my application.",
         err_required: "Please fill in all required fields correctly.",
+        turnstile_error: "Please confirm first that you're not a robot.",
         success_title: "Application submitted!",
         success_desc: "Your application was transmitted securely. The current VP Finance from Bremen will contact you shortly.",
         error_desc: "There was a problem submitting your application. Please try again later.",
@@ -265,6 +268,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const externalFields = document.getElementById("external-fields");
     const ageBlock = document.getElementById("age-block");
     const cvInput = document.getElementById("cv");
+    const turnstileContainer = document.getElementById("turnstile-widget");
+    const turnstileError = document.getElementById("turnstile-error");
 
     const stages = Array.from(document.querySelectorAll(".stage"));
     const substeps = Array.from(document.querySelectorAll(".substep"));
@@ -276,6 +281,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentStage = 0;
     let currentSubstep = 0;
+
+    // ---------- Turnstile ----------
+    let turnstileWidgetId = null;
+    let turnstileToken = "";
+
+    function renderTurnstile() {
+        if (turnstileWidgetId !== null) return; // already rendered
+        if (!window.turnstile || !turnstileContainer) return;
+        turnstileWidgetId = window.turnstile.render(turnstileContainer, {
+            sitekey: TURNSTILE_SITEKEY,
+            action: TURNSTILE_ACTION,
+            callback: (token) => { turnstileToken = token; turnstileError.classList.add("hidden"); },
+            "expired-callback": () => { turnstileToken = ""; },
+            "error-callback": () => { turnstileToken = ""; }
+        });
+    }
+
+    function resetTurnstile() {
+        turnstileToken = "";
+        if (window.turnstile && turnstileWidgetId !== null) {
+            window.turnstile.reset(turnstileWidgetId);
+        }
+    }
+
+    // The Turnstile api.js loads async — render as soon as it's ready.
+    window.addEventListener("load", renderTurnstile);
 
     // ---------- Language ----------
     langToggle.addEventListener("click", () => {
@@ -322,6 +353,10 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector("[data-substep-next]").classList.toggle("hidden", isLast);
         document.querySelector("[data-substep-back]").classList.toggle("hidden", index === 0);
         submitBtn.classList.toggle("hidden", !isLast);
+        if (isLast) {
+            // render the Turnstile widget once the container is actually visible
+            requestAnimationFrame(renderTurnstile);
+        }
     }
 
     // step buttons = jump to that stage
@@ -503,12 +538,20 @@ document.addEventListener("DOMContentLoaded", () => {
             formError.classList.remove("hidden");
             return;
         }
+        // Turnstile must have produced a token
+        if (!turnstileToken) {
+            turnstileError.classList.remove("hidden");
+            formError.classList.remove("hidden");
+            renderTurnstile();
+            return;
+        }
 
         submitBtn.disabled = true;
         btnText.style.display = "none";
         loader.style.display = "block";
         errorMessage.classList.add("hidden");
         formError.classList.add("hidden");
+        turnstileError.classList.add("hidden");
 
         const fd = new FormData(form);
         const isExternal = isExternalApplicant();
@@ -546,7 +589,7 @@ document.addEventListener("DOMContentLoaded", () => {
         payload.utmContent = utm.get("utm_content") || "";
         payload.landingUrl = window.location.href;
         payload.referrerUrl = document.referrer || "";
-        payload.turnstileToken = TURNSTILE_TOKEN;
+        payload.turnstileToken = turnstileToken;
 
         const send = new FormData();
         send.append("data", JSON.stringify(payload));
@@ -557,6 +600,8 @@ document.addEventListener("DOMContentLoaded", () => {
             send.append("motivation", JSON.stringify(payload.motivation));
         }
         if (cvInput.files[0]) send.append("cv", cvInput.files[0]);
+        // canonical Turnstile field name, so n8n can read it directly
+        send.append("cf-turnstile-response", turnstileToken);
 
         try {
             const response = await fetch(WEBHOOK_URL, { method: "POST", body: send });
@@ -572,6 +617,8 @@ document.addEventListener("DOMContentLoaded", () => {
             submitBtn.disabled = false;
             btnText.style.display = "inline";
             loader.style.display = "none";
+            // token is single-use — get a fresh one for the retry
+            resetTurnstile();
         }
     }
 

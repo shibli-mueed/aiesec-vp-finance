@@ -8,6 +8,9 @@
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="https://aiesec-logos.s3.eu-west-1.amazonaws.com/AIESEC-Human-Blue.jpg">
 
+    <!-- Cloudflare Turnstile -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+
     <!-- Google Fonts: Lato -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -362,6 +365,12 @@
                         </div>
 
                         <input type="text" id="bot_website" name="bot_website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                        <!-- Cloudflare Turnstile (rendered explicitly on entering this sub-step) -->
+                        <div class="turnstile-wrap">
+                            <div id="turnstile-widget"></div>
+                            <small class="help-text hidden" id="turnstile-error" data-i18n="turnstile_error">Bitte bestätige zuerst, dass du kein Roboter bist.</small>
+                        </div>
                     </div>
 
                     <p class="form-error hidden" id="form-error" data-i18n="err_required">Bitte fülle alle Pflichtfelder korrekt aus.</p>
